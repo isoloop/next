@@ -1,2 +1,7 @@
 # next
-Deploys the preview site, next.isoloop.dev. No source; built from isoloop/web.
+
+Serves the preview site, [next.isoloop.dev](https://next.isoloop.dev): the Isoloop site, docs and examples built on the latest preview release (`x.y.z-next.N`).
+
+There's no source here. The one workflow, *Deploy preview*, calls the deploy workflow of [isoloop/web](https://github.com/isoloop/web) with `preview: true` and a web ref (the `next` branch by default), and deploys the result to this repo's GitHub Pages. It's run by hand. The decisions are in isoloop/web's [ADR 0007](https://github.com/isoloop/web/blob/main/docs/adr/0007-site-preview.md).
+
+For the current release, see [isoloop.dev](https://isoloop.dev).

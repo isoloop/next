@@ -1,0 +1,27 @@
+name: Deploy preview
+
+# next.isoloop.dev (isoloop/web ADR 0007): web's own deploy workflow, called
+# with `preview: true`, so the preview gets the same build, assembly and smoke
+# tests as isoloop.dev. A called workflow deploys to its caller's Pages, which
+# is this repo's. Run by hand only, on the maintainer's word.
+on:
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: 'The isoloop/web commit, branch or tag to build'
+        type: string
+        default: next
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    uses: isoloop/web/.github/workflows/deploy.yml@main
+    with:
+      ref: ${{ inputs.ref }}
+      preview: true
