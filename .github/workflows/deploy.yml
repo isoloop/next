@@ -3,14 +3,15 @@ name: Deploy preview
 # next.isoloop.dev (isoloop/web ADR 0007): web's own deploy workflow, called
 # with `preview: true`, so the preview gets the same build, assembly and smoke
 # tests as isoloop.dev. A called workflow deploys to its caller's Pages, which
-# is this repo's. Run by hand only, on the maintainer's word.
+# is this repo's. Started by web's release.yml on a `next-v*` tag on web's `main`
+# (next-v0.2.0-1, …), with the tag as `ref`; run by hand for a re-run.
 on:
   workflow_dispatch:
     inputs:
       ref:
-        description: 'The isoloop/web commit, branch or tag to build'
+        description: 'The isoloop/web ref to build: a next-v* tag, or main'
         type: string
-        default: next
+        default: main
 
 permissions:
   contents: read
